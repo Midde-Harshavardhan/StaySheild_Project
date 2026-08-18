@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>EDA - Hotel Booking</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h1>Hotel Booking Project</h1>
+
+</header>
+
+
+<div class="layout">
+
+    <nav class="sidebar">
+
+        <ul>
+
+            <li>
+
+                <a href="{{ url_for('data_loading') }}"
+                   class="menu-item">
+
+                    Data Loading
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="{{ url_for('eda') }}"
+                   class="menu-item active">
+
+                    EDA
+
+                </a>
+
+            </li>
+
+
+            <li class="menu-item disabled">
+
+                Preprocessing (coming soon)
+
+            </li>
+
+
+            <li class="menu-item disabled">
+
+                Model Training (coming soon)
+
+            </li>
+
+
+            <li class="menu-item disabled">
+
+                Prediction (coming soon)
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <main class="content">
+
+        <h2>Exploratory Data Analysis</h2>
+
+
+        {% if error %}
+
+            <div class="error">
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if summary %}
+
+            <h3>Dataset Overview</h3>
+
+
+            <table class="summary-table">
+
+                <tr>
+
+                    <td>Rows</td>
+
+                    <td>{{ summary.rows }}</td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>Columns</td>
+
+                    <td>{{ summary.columns }}</td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>Missing Values</td>
+
+                    <td>{{ summary.missing_values }}</td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>Duplicate Rows</td>
+
+                    <td>{{ summary.duplicate_rows }}</td>
+
+                </tr>
+
+            </table>
+
+
+            <h3>Numerical Columns</h3>
+
+            <p>
+
+                {{ summary.numerical_columns | join(", ") }}
+
+            </p>
+
+
+            <h3>Categorical Columns</h3>
+
+            <p>
+
+                {{ summary.categorical_columns | join(", ") }}
+
+            </p>
+
+
+            <h3>EDA Visualizations</h3>
+
+
+            <h4>Booking Cancellation Distribution</h4>
+
+            <img src="{{ url_for('static',
+                         filename='eda/cancellation.png') }}"
+                 width="600">
+
+
+            <h4>Lead Time Distribution</h4>
+
+            <img src="{{ url_for('static',
+                         filename='eda/lead_time.png') }}"
+                 width="600">
+
+
+            <h4>Hotel Type Distribution</h4>
+
+            <img src="{{ url_for('static',
+                         filename='eda/hotel_type.png') }}"
+                 width="600">
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

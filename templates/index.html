@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Hotel Booking Project</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<header class="topbar">
+
+    <h1>Hotel Booking Project</h1>
+
+</header>
+
+
+
+<div class="layout">
+
+
+    <!-- ========================= -->
+    <!-- LEFT SIDEBAR -->
+    <!-- ========================= -->
+
+    <nav class="sidebar">
+
+        <ul>
+
+
+            <!-- DATA LOADING -->
+
+            <li>
+
+                <a
+                    href="{{ url_for('data_loading') }}"
+                    class="menu-item
+                    {% if active == 'data-loading' %}
+                    active
+                    {% endif %}"
+                >
+
+                    Data Loading
+
+                </a>
+
+            </li>
+
+
+
+            <!-- EDA -->
+
+            <li>
+
+                <a
+                    href="{{ url_for('eda') }}"
+                    class="menu-item
+                    {% if active == 'eda' %}
+                    active
+                    {% endif %}"
+                >
+
+                    EDA
+
+                </a>
+
+            </li>
+
+
+
+            <!-- PREPROCESSING -->
+
+            <li class="menu-item disabled">
+
+                Preprocessing (coming soon)
+
+            </li>
+
+
+
+            <!-- MODEL TRAINING -->
+
+            <li class="menu-item disabled">
+
+                Model Training (coming soon)
+
+            </li>
+
+
+
+            <!-- PREDICTION -->
+
+            <li class="menu-item disabled">
+
+                Prediction (coming soon)
+
+            </li>
+
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ========================= -->
+    <!-- RIGHT CONTENT -->
+    <!-- ========================= -->
+
+    <main class="content">
+
+
+        {% if error %}
+
+            <div class="error">
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- ========================= -->
+        <!-- HOME -->
+        <!-- ========================= -->
+
+        {% if active == "none" %}
+
+            <h2>Hotel Booking Project</h2>
+
+            <p>
+                Select a module from the left panel.
+            </p>
+
+        {% endif %}
+
+
+
+        <!-- ========================= -->
+        <!-- DATA LOADING -->
+        <!-- ========================= -->
+
+        {% if active == "data-loading" %}
+
+
+            <h2>Data Loading</h2>
+
+
+            {% if summary %}
+
+
+                <h3>Dataset Summary</h3>
+
+
+                <table class="summary-table">
+
+                    <tr>
+
+                        <td>Rows</td>
+
+                        <td>
+                            {{ summary.n_rows }}
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>Columns</td>
+
+                        <td>
+                            {{ summary.n_columns }}
+                        </td>
+
+                    </tr>
+
+                </table>
+
+
+
+                <h3>Column Information</h3>
+
+
+                <div class="table-wrapper">
+
+
+                    <table class="data-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Column</th>
+
+                                <th>Dtype</th>
+
+                                <th>Missing Values</th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                        {% for col in summary.columns %}
+
+
+                            <tr>
+
+                                <td>
+                                    {{ col }}
+                                </td>
+
+                                <td>
+                                    {{ summary.dtypes[col] }}
+                                </td>
+
+                                <td>
+                                    {{ summary.missing_values[col] }}
+                                </td>
+
+                            </tr>
+
+
+                        {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+
+                <h3>Dataset Preview</h3>
+
+
+                <div class="table-wrapper">
+
+
+                    <table class="data-table">
+
+
+                        <thead>
+
+                            <tr>
+
+
+                            {% for col in summary.columns %}
+
+                                <th>
+
+                                    {{ col }}
+
+                                </th>
+
+                            {% endfor %}
+
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                        {% for row in summary.preview %}
+
+
+                            <tr>
+
+
+                            {% for col in summary.columns %}
+
+                                <td>
+
+                                    {{ row[col] }}
+
+                                </td>
+
+                            {% endfor %}
+
+
+                            </tr>
+
+
+                        {% endfor %}
+
+
+                        </tbody>
+
+
+                    </table>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+        {% endif %}
+
+
+
+        <!-- ========================= -->
+        <!-- EDA -->
+        <!-- ========================= -->
+
+        {% if active == "eda" %}
+
+
+            <h2>Exploratory Data Analysis</h2>
+
+
+            {% if eda_images %}
+
+
+                <h3>EDA Results</h3>
+
+
+                {% for image in eda_images %}
+
+
+                    <div class="eda-chart">
+
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='eda/' + image
+                            ) }}"
+                            alt="EDA Graph"
+                        >
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            {% endif %}
+
+
+        {% endif %}
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>
